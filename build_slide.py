@@ -62,11 +62,16 @@ def build_slide(hit_rate, avg_days, adf_pvalue, out_path="XLK_Basket_Slide.pptx"
     add_text(slide, adf_text, statbox_left, 4.3, 3.8, 0.8, size=12,
              color=RGBColor(0xCC, 0xCC, 0xCC))
 
-    conclusion = (
-        "The XLK-synthetic spread is statistically mean-reverting, "
-        f"with a {hit_rate}% hit rate - but static weights and basis risk "
-        "limit real-world deployability."
-    )
+    if adf_pvalue < 0.05:
+        conclusion = (
+            "The XLK-synthetic spread appears stationary and mean-reverting in this sample, "
+            f"with a {hit_rate}% hit rate, though static weights and basis risk still matter."
+        )
+    else:
+        conclusion = (
+            "Signals show episodic reversion, but ADF does not confirm full-sample stationarity; "
+            "treat this as conditional alpha with meaningful basis risk."
+        )
     add_text(slide, conclusion, 0.4, 6.8, 12.5, 0.6, size=11,
              color=RGBColor(0xAA, 0xAA, 0xAA), align=PP_ALIGN.CENTER)
 
